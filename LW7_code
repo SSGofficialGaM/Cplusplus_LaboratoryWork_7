@@ -1,0 +1,79 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    //Task 1
+    int c0;
+    int steps = 0;
+    
+    cout << "Enter any integer (c0 > 0): ";
+    cin >> c0;
+    
+    while (c0 > 0) {
+        if (c0 != 1) {
+            if (c0 % 2 == 0) {
+                c0 /= 2;
+                cout << c0 << "\n";
+                steps++;
+            }
+            else {
+                c0 = 3 * c0 + 1;
+                cout << c0 << "\n";
+                steps++;
+            }
+        }
+        else {
+            cout << "steps = " << steps;
+            break;
+        }
+    }
+    
+    //Task 2
+    double pi4 = 0.;
+    long n;
+    
+    cout << "Number of iterations? ";
+    cin >> n;
+    
+    for (int itr = 0, par = 1; itr < n; itr++, par += 2) {
+        if (itr % 2 == 0) {
+            pi4 += (1. / par);
+        }
+        else {
+            pi4 -= (1. / par);
+        }
+    }
+    
+    cout.precision(20);
+    cout << "Pi = " << (pi4 * 4.) << endl;
+    return 0;
+    
+    //Task 3
+    int n;
+    
+    cout << "Enter a positive integer value: ";
+    cin >> n;
+    
+    if (n > 1) {
+        cout << '+';
+        for(int i = 0; i < n; i++)
+            cout << '-';
+        cout << '+' << endl;
+        for(int i = 0; i < n; i++) {
+            cout << '|';
+            for(int j = 0; j < n; j++)
+                cout << ' ';
+            cout << '|' << endl;
+        }
+        cout << '+';
+        for(int i = 0; i < n; i++)
+            cout << '-';
+        cout << '+' << endl;
+        
+        return 0;
+    }
+    else {
+        cout << "Error! You entered either 0, 1 or a negative value, but it was clearly stated you must enter a positive one.";
+    }
+}
